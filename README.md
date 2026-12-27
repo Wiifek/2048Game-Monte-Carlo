@@ -210,22 +210,14 @@ pytest
 The tests cover core merge rules, no-op behavior, tile spawning, and the
 agent's legal-action behavior.
 
-## Limitations and possible extensions
+## Experimental Evaluation
 
-- The rollout policy uses a manually designed heuristic.
-- Search quality and decision latency depend on the simulation budget.
-- The current search is open-loop and does not maintain explicit chance nodes.
-- The current evaluation runner reports per-game records; statistical analysis
-  and visualization can be added as a separate experiment notebook or script.
+Experimental configurations and results are maintained in the
+[`results/`](results/) directory.
 
-Possible extensions include explicit chance nodes, RAVE/GRAVE-inspired
-statistics, adaptive rollout policies, parameter sweeps, and confidence
-intervals for experimental comparisons.
+The evaluation methodology, preliminary results, discussion,
+and limitations are documented in
+[`docs/evaluation.md`](docs/evaluation.md).
 
-## Academic note
-
-The implementation is an educational course project. In the final submission,
-include your team members, course/instructor details, experiment results,
-hardware/software environment, and any references required by your course.
-The reported experimental results should come from runs performed by your team;
-no performance claims are hard-coded in this repository.
+The current preliminary experiment evaluates the UCT-based
+MCTS agent using 300 simulations per move.
