@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 590" width="1120" height="590" role="img">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101e30"/><stop offset="1" stop-color="#081323"/></linearGradient><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#7691ad"/></marker></defs>
+<rect x="0" y="0" width="1120" height="590" rx="22" fill="url(#bg)" stroke="#294158" stroke-width="1"/>
+<text x="36" y="51" fill="#eef6ff" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700">Inside a real search decision</text>
+<text x="36" y="83" fill="#9db1c8" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400">Instrumented root statistics from the existing MCTS implementation.</text>
+<rect x="43" y="114" width="186" height="186" rx="12" fill="#0b1829" stroke="#294158" stroke-width="1"/>
+<rect x="48.0" y="119.0" width="40.0" height="40.0" rx="7" fill="#314861" stroke="none" stroke-width="3"/>
+<text x="68.0" y="145.16" fill="#eef6ff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18.48" font-weight="700">2</text>
+<rect x="92.0" y="119.0" width="40.0" height="40.0" rx="7" fill="#1a2b40" stroke="none" stroke-width="3"/>
+<rect x="136.0" y="119.0" width="40.0" height="40.0" rx="7" fill="#38627a" stroke="none" stroke-width="3"/>
+<text x="156.0" y="145.16" fill="#eef6ff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18.48" font-weight="700">4</text>
+<rect x="180.0" y="119.0" width="40.0" height="40.0" rx="7" fill="#314861" stroke="none" stroke-width="3"/>
+<text x="200.0" y="145.16" fill="#eef6ff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18.48" font-weight="700">2</text>
+<rect x="48.0" y="163.0" width="40.0" height="40.0" rx="7" fill="#38627a" stroke="none" stroke-width="3"/>
+<text x="68.0" y="189.16" fill="#eef6ff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18.48" font-weight="700">4</text>
+<rect x="92.0" y="163.0" width="40.0" height="40.0" rx="7" fill="#3f7784" stroke="none" stroke-width="3"/>
+<text x="112.0" y="189.16" fill="#eef6ff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18.48" font-weight="700">8</text>
+<rect x="136.0" y="163.0" width="40.0" height="40.0" rx="7" fill="#314861" stroke="none" stroke-width="3"/>
+<text x="156.0" y="189.16" fill="#eef6ff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18.48" font-weight="700">2</text>
+<rect x="180.0" y="163.0" width="40.0" height="40.0" rx="7" fill="#1a2b40" stroke="none" stroke-width="3"/>
+<rect x="48.0" y="207.0" width="40.0" height="40.0" rx="7" fill="#1a2b40" stroke="none" stroke-width="3"/>
+<rect x="92.0" y="207.0" width="40.0" height="40.0" rx="7" fill="#38627a" stroke="none" stroke-width="3"/>
+<text x="112.0" y="233.16" fill="#eef6ff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18.48" font-weight="700">4</text>
+<rect x="136.0" y="207.0" width="40.0" height="40.0" rx="7" fill="#3f7784" stroke="none" stroke-width="3"/>
+<text x="156.0" y="233.16" fill="#eef6ff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18.48" font-weight="700">8</text>
+<rect x="180.0" y="207.0" width="40.0" height="40.0" rx="7" fill="#38627a" stroke="none" stroke-width="3"/>
+<text x="200.0" y="233.16" fill="#eef6ff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18.48" font-weight="700">4</text>
+<rect x="48.0" y="251.0" width="40.0" height="40.0" rx="7" fill="#1a2b40" stroke="none" stroke-width="3"/>
+<rect x="92.0" y="251.0" width="40.0" height="40.0" rx="7" fill="#1a2b40" stroke="none" stroke-width="3"/>
+<rect x="136.0" y="251.0" width="40.0" height="40.0" rx="7" fill="#314861" stroke="none" stroke-width="3"/>
+<text x="156.0" y="277.16" fill="#eef6ff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18.48" font-weight="700">2</text>
+<rect x="180.0" y="251.0" width="40.0" height="40.0" rx="7" fill="#2c919a" stroke="none" stroke-width="3"/>
+<text x="200.0" y="277.16" fill="#eef6ff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18.48" font-weight="700">16</text>
+<text x="136" y="329" fill="#eef6ff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700">Root board</text>
+<text x="136" y="356" fill="#9db1c8" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400">120 visits</text>
+<path d="M230 208H281V421 M281 208V181" stroke="#9db1c8" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<text x="324" y="128" fill="#9db1c8" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">LEGAL ACTION</text>
+<text x="523" y="128" fill="#9db1c8" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">VISIT SHARE</text>
+<text x="1047" y="128" fill="#9db1c8" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">MEAN VALUE</text>
+<line x1="281" y1="181" x2="312" y2="181" stroke="#294158" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="322" y="151" width="762" height="64" rx="12" fill="#101f32" stroke="#294158" stroke-width="1"/>
+<text x="340" y="179" fill="#eef6ff" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">DOWN</text>
+<text x="340" y="200" fill="#9db1c8" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400">alternative</text>
+<rect x="523" y="173" width="330" height="20" rx="10" fill="#23394e" stroke="none" stroke-width="1"/>
+<rect x="523" y="173" width="8.25" height="20" rx="10" fill="#63a8ff" stroke="none" stroke-width="1"/>
+<text x="871" y="189" fill="#eef6ff" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700">3</text>
+<text x="1057" y="189" fill="#eef6ff" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700">12.84</text>
+<line x1="281" y1="261" x2="312" y2="261" stroke="#294158" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="322" y="231" width="762" height="64" rx="12" fill="#101f32" stroke="#294158" stroke-width="1"/>
+<text x="340" y="259" fill="#eef6ff" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">LEFT</text>
+<text x="340" y="280" fill="#9db1c8" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400">alternative</text>
+<rect x="523" y="253" width="330" height="20" rx="10" fill="#23394e" stroke="none" stroke-width="1"/>
+<rect x="523" y="253" width="13.75" height="20" rx="10" fill="#63a8ff" stroke="none" stroke-width="1"/>
+<text x="871" y="269" fill="#eef6ff" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700">5</text>
+<text x="1057" y="269" fill="#eef6ff" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700">14.73</text>
+<line x1="281" y1="341" x2="312" y2="341" stroke="#294158" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="322" y="311" width="762" height="64" rx="12" fill="#17374b" stroke="#45d9ed" stroke-width="1"/>
+<text x="340" y="339" fill="#eef6ff" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">RIGHT</text>
+<text x="340" y="360" fill="#45d9ed" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400">selected action</text>
+<rect x="523" y="333" width="330" height="20" rx="10" fill="#23394e" stroke="none" stroke-width="1"/>
+<rect x="523" y="333" width="302.5" height="20" rx="10" fill="#45d9ed" stroke="none" stroke-width="1"/>
+<text x="871" y="349" fill="#eef6ff" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700">110</text>
+<text x="1057" y="349" fill="#eef6ff" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700">16.38</text>
+<line x1="281" y1="421" x2="312" y2="421" stroke="#294158" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="322" y="391" width="762" height="64" rx="12" fill="#101f32" stroke="#294158" stroke-width="1"/>
+<text x="340" y="419" fill="#eef6ff" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">UP</text>
+<text x="340" y="440" fill="#9db1c8" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400">alternative</text>
+<rect x="523" y="413" width="330" height="20" rx="10" fill="#23394e" stroke="none" stroke-width="1"/>
+<rect x="523" y="413" width="5.5" height="20" rx="10" fill="#63a8ff" stroke="none" stroke-width="1"/>
+<text x="871" y="429" fill="#eef6ff" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700">2</text>
+<text x="1057" y="429" fill="#eef6ff" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700">13.93</text>
+<rect x="36" y="485" width="1048" height="74" rx="12" fill="#12283d" stroke="#294158" stroke-width="1"/>
+<text x="57" y="515" fill="#45d9ed" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">Decision: RIGHT  •  robust-child policy</text>
+<text x="57" y="541" fill="#9db1c8" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400">Seed 17 · 120 simulations · rollout depth 25 · illustrative search, not a full-game benchmark.</text>
+</svg>

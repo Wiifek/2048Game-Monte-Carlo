@@ -1,31 +1,36 @@
 <div align="center">
 
-<img src="assets/banner.png" alt="2048 / MCTS — Simulation-based intelligence" width="100%" />
+<img src="assets/banner.svg" alt="2048 / MCTS — Planning under uncertainty" width="100%" />
 
-**An autonomous 2048 agent powered by stochastic planning, not training data.**
+**An autonomous decision-making agent that learns about possible futures through simulation.**
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/) ![Search](https://img.shields.io/badge/Search-Open--loop%20MCTS-0891b2?style=flat-square) ![Policy](https://img.shields.io/badge/Selection-UCT-334155?style=flat-square) [![License](https://img.shields.io/badge/License-MIT-64748b?style=flat-square)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/) ![Open-loop MCTS](https://img.shields.io/badge/Search-Open--loop%20MCTS-0891b2?style=flat-square) ![UCT](https://img.shields.io/badge/Policy-UCT-7c3aed?style=flat-square) [![MIT License](https://img.shields.io/badge/License-MIT-475569?style=flat-square)](LICENSE)
 
-[**Quickstart**](#quickstart) · [**How it works**](#how-it-works) · [**Benchmark**](#benchmark) · [**Architecture**](#architecture)
+[**Demo**](#demo) · [**Quickstart**](#quickstart) · [**Decision engine**](#decision-engine) · [**Benchmark**](#benchmark) · [**Architecture**](#architecture)
 
 </div>
 
-## See the agent in action
+## Demo
 
 <div align="center">
-<img src="assets/agent-replay.gif" alt="Actual 24-move MCTS agent replay" width="720" />
-<br/><sub>Recorded from the project engine and agent · seed 42 · 12 simulations per move · rollout depth 12. Short illustrative run, separate from the benchmark.</sub>
+
+<img src="assets/agent-replay.gif" alt="Animated replay recorded from the MCTS agent" width="760" />
+
+<sub>Actual agent replay · seed 42 · 12 simulations per move · rollout depth 12. Illustrative run, independent of the benchmark.</sub>
+
 </div>
 
-2048 is easy to play and difficult to optimize. Every move changes the board, and every new tile introduces uncertainty. This project tackles that challenge with **Monte Carlo Tree Search (MCTS)**, generating possible futures directly from the game simulator and using their outcomes to guide decisions.
+2048 is a stochastic optimization problem: each slide is deterministic, but a new random tile changes the future decision space. This project uses **Monte Carlo Tree Search (MCTS)** to explore possible trajectories and select a promising move without an offline training dataset.
 
-| Play | Plan | Experiment |
+| Interactive application | Search engine | Experimental pipeline |
 | :--- | :--- | :--- |
-| Desktop game with manual and autonomous modes | Open-loop search, UCT and heuristic-guided rollouts | Seeded experiments, configurable budgets and CSV exports |
+| Play manually or let the agent take over. | Open-loop MCTS, UCT and heuristic-guided rollouts. | Reproducible seeded games and CSV results. |
 
 ## Quickstart
 
-Requires Python 3.10+ and Tkinter (install your operating system's Tkinter package if missing).
+**Python 3.10+** · Tkinter · No third-party runtime dependencies.
+
+From the repository root:
 
 ```bash
 python -m pip install -e .
@@ -33,145 +38,183 @@ python -m montecarlo_2048
 ```
 
 <details>
-<summary><b>Explore the controls</b></summary>
+<summary><b>Environment setup and controls</b></summary>
 
-| Control | Behavior |
+Create a virtual environment before installing if desired:
+
+```bash
+python -m venv .venv
+```
+
+Windows PowerShell: `.venv\Scripts\Activate.ps1`  
+Linux/macOS: `source .venv/bin/activate`
+
+If Tkinter is missing, install the package appropriate for your system.
+
+| Control | Action |
 |---|---|
 | Arrow keys / WASD | Manual play |
-| AI: one move | Ask the agent for a decision |
-| AI: autoplay | Run autonomous play |
-| Stop autoplay | Interrupt autonomous play |
-| Simulations | Adjust search effort |
+| AI: one move | Request a search decision |
+| AI: autoplay | Run the agent autonomously |
+| Stop autoplay | Stop automatic play |
+| Simulations | Adjust the search budget |
 | New game | Reset the board |
 
 </details>
 
-## How it works
+## Decision engine
 
-```mermaid
-flowchart LR
-    A[Board] --> B[UCT selection]
-    B --> C[Expand action]
-    C --> D[Sample tile spawn]
-    D --> E[Heuristic rollout]
-    E --> F[Backpropagate reward]
-    F -->|Budget remaining| B
-    F -->|Budget exhausted| G[Most visited action]
-    G --> H[Execute move]
-    H --> A
+### Stochastic transitions
+
+<img src="assets/stochastic-transition.svg" alt="A deterministic left move merges tiles for 16 points; the resulting board has 11 empty cells, generating 22 possible tile spawns." width="100%" />
+
+A valid move is followed by a uniformly sampled empty cell and a new tile: **2 with probability 90%**, **4 with probability 10%**. Consequently, an open-loop tree stores action sequences rather than one fixed outcome per node.
+
+<details>
+<summary><b>Formal optimization model</b></summary>
+
+The state comprises a 4 × 4 board and its accumulated score. The action set contains only directions that change the board. The game ends when no legal actions remain, while reaching tile 2048 is a success milestone.
+
+A natural objective is expected cumulative merge reward:
+
+$$
+\max_{\pi}\;\mathbb{E}_{\pi}\left[\sum_{t=0}^{T-1}r_t\right]
+$$
+
+The implemented search approximates useful decisions through a handcrafted surrogate evaluation rather than solving the exact score objective.
+
+</details>
+
+### Simulation, selection and feedback
+
+<img src="assets/mcts-cycle.svg" alt="MCTS cycle: selection, expansion, stochastic simulation and backpropagation; choose the most visited root action when the budget is exhausted." width="100%" />
+
+Each search iteration evaluates one possible future. UCT balances empirical action quality with exploration of less-visited nodes.
+
+$$
+\operatorname{UCT}(i)=\frac{W_i}{N_i}+C\sqrt{\frac{\ln N_p}{N_i}}
+$$
+
+After the simulation budget is exhausted, the agent selects the root action with the greatest visit count, using mean value to break ties.
+
+### Inside the root decision
+
+<img src="assets/search-tree.svg" alt="Actual root statistics: DOWN 3 visits, LEFT 5, RIGHT 110, UP 2. RIGHT is selected after 120 simulations." width="100%" />
+
+This is an instrumented decision on the displayed board, not mock data. The agent selected **RIGHT**, which received 110 of 120 root visits. The mean values are heuristic rollout rewards, not predicted game scores.
+
+<details>
+<summary><b>Reproduce this search trace</b></summary>
+
+Run this snippet after installing the package. It uses the existing iteration method to expose the root statistics for inspection.
+
+```python
+from montecarlo_2048.ai.mcts import MCTSAgent, SearchConfig, SearchNode
+from montecarlo_2048.domain.model import GameState
+
+state = GameState((
+    (2, 0, 4, 2),
+    (4, 8, 2, 0),
+    (0, 4, 8, 4),
+    (0, 0, 2, 16),
+))
+agent = MCTSAgent(
+    SearchConfig(simulations=120, rollout_depth=25), seed=17
+)
+root = SearchNode()
+
+for _ in range(agent.config.simulations):
+    agent._run_iteration(root, state)
+
+for action, node in sorted(root.children.items(), key=lambda item: item[0].value):
+    print(action.value, node.visits, round(node.mean_value, 2))
 ```
 
-Unlike a deterministic game tree, an **open-loop tree** stores action sequences. Each traversal resamples random tile spawns, allowing the same action to be evaluated across different possible outcomes.
-
-<details>
-<summary><b>01 / Optimization model</b></summary>
-
-The objective is to maximize expected cumulative merge rewards over legal actions. The agent approximates this objective using a finite simulation budget and a handcrafted rollout evaluation.
-
-$$\max_\pi\;\mathbb{E}_\pi\left[\sum_{t=0}^{T-1}r_t\right]$$
-
-- State: 4 × 4 board and accumulated score.
-- Actions: legal slides in four directions.
-- Transition: deterministic merge followed by a random tile spawn (2 with probability 90%, 4 with probability 10%).
-- Terminal state: no legal moves remain.
-
 </details>
 
-<details>
-<summary><b>02 / Exploration versus exploitation</b></summary>
+### Heuristic-guided reward
 
-UCT balances estimated action value and uncertainty:
+<img src="assets/reward.svg" alt="Worked heuristic example: empty cells +14, smoothness -3.24, corner occupancy +2, largest tile +0.12; total board heuristic 12.88." width="100%" />
 
-$$\mathrm{UCT}(i)=\frac{W_i}{N_i}+C\sqrt{\frac{\ln N_p}{N_i}}$$
-
-The final action is selected by visit count, with mean value used to break ties.
-
-</details>
+Empty cells preserve mobility, neighboring tile smoothness penalizes abrupt log-value differences, and corner placement rewards organized boards. During a greedy rollout step, the heuristic is evaluated on the post-slide, pre-spawn board together with a small immediate merge-score bonus.
 
 <details>
-<summary><b>03 / Search configuration and reward</b></summary>
+<summary><b>Search configuration and exact rollout reward</b></summary>
 
-| Parameter | Default SearchConfig |
+| Parameter | Default |
 |---|---:|
-| Simulations | 700 |
-| Exploration constant | 1.35 |
-| Rollout depth | 80 |
+| Simulations per decision | 700 |
+| UCT exploration constant | 1.35 |
+| Maximum rollout depth | 80 |
 | Greedy rollout probability | 0.78 |
 
-The heuristic combines empty cells, board smoothness, corner placement of the maximum tile and tile progression. Rollout rewards also account for score gains. No neural network or offline training dataset is required.
+The remaining 22% of rollout moves are sampled uniformly from legal actions. These are the defaults of `SearchConfig`; the benchmark explicitly uses 300 simulations.
 
-[Read the full method](docs/monte_carlo_method.md)
+$$
+R = H(s_{\mathrm{end}}) + 0.002\ln(1+q_{\mathrm{end}}-q_{\mathrm{start}})
+$$
+
+The score gain is measured from the beginning of the rollout, excluding moves made during tree selection and expansion. The reward is handcrafted, not a learned value function.
+
+[Search implementation](src/montecarlo_2048/ai/mcts.py) · [Heuristic implementation](src/montecarlo_2048/ai/heuristics.py) · [Full method](docs/monte_carlo_method.md)
 
 </details>
 
 ## Benchmark
 
-<div align="center">
+<img src="assets/benchmark-dashboard.svg" alt="Benchmark dashboard: mean score 4,394.67, best 6,024, maximum tile 512, mean runtime 23.19 min. Scores and runtimes by seed, and completion status of 6 of 20 planned games." width="100%" />
 
-| Mean score | Best score | Largest tile | Games completed |
-|:---:|:---:|:---:|:---:|
-| **4,394.67** | **6,024** | **512** | **6 / 20** |
-
-<img src="assets/benchmark.png" alt="Final scores for six benchmark seeds" width="100%" />
-
-</div>
-
-**300 simulations per decision.** Preliminary results from six completed games; none reached 2048. Mean runtime was approximately 23.19 minutes per game. The planned benchmark was incomplete, so these results do not establish superiority over other agents.
+The available benchmark contains six completed games with **300 simulations per decision**. The experiment was interrupted because of computational cost. Four games reached tile 512 and two reached 256; none reached 2048. These are preliminary measurements, not a claim of superiority or optimal play.
 
 <details>
-<summary><b>Inspect raw observations</b></summary>
+<summary><b>Inspect the original measurements</b></summary>
 
-| Seed | Score | Max tile | Runtime (s) |
+| Seed | Score | Maximum tile | Runtime (seconds) |
 |---:|---:|---:|---:|
-| 2026 | 4672 | 512 | 1356.04 |
-| 2027 | 5468 | 512 | 1910.94 |
-| 2028 | 2788 | 256 | 1177.42 |
-| 2029 | 4412 | 512 | 1290.75 |
-| 2030 | 3004 | 256 | 1022.63 |
-| 2031 | 6024 | 512 | 1589.36 |
+| 2026 | 4,672 | 512 | 1,356.04 |
+| 2027 | 5,468 | 512 | 1,910.94 |
+| 2028 | 2,788 | 256 | 1,177.42 |
+| 2029 | 4,412 | 512 | 1,290.75 |
+| 2030 | 3,004 | 256 | 1,022.63 |
+| 2031 | 6,024 | 512 | 1,589.36 |
 
-[Source CSV](results/experiments/uct_300_seed2026_partial.csv) · [Evaluation protocol](docs/evaluation.md)
+[Raw CSV](results/experiments/uct_300_seed2026_partial.csv) · [Evaluation methodology](docs/evaluation.md)
 
 </details>
 
 <details>
-<summary><b>Run your own experiment</b></summary>
+<summary><b>Run your own benchmark</b></summary>
+
+Start with a small search budget:
 
 ```bash
-# Start with a small computational budget
 2048-evaluate --games 1 --simulations 50 --seed 2026 --output results/smoke.csv
+```
 
-# Full planned benchmark (computationally expensive)
+Reproduce the originally planned experiment (computationally expensive):
+
+```bash
 2048-evaluate --games 20 --simulations 300 --seed 2026 --output results/uct_300.csv
 ```
+
+The runner exports a record per game with seed, simulation budget, score, maximum tile, turns, success indicator and elapsed time.
 
 </details>
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    UI[Desktop UI / Tkinter] --> Engine[Game engine]
-    UI --> Agent[MCTS agent]
-    Runner[Evaluation runner] --> Agent
-    Runner --> Engine
-    Agent --> Engine
-    Agent --> H[Heuristic evaluation]
-    Engine --> Model[Board model and game rules]
-    H --> Model
-    Runner --> CSV[(CSV results)]
-```
+<img src="assets/architecture.svg" alt="Dependency diagram connecting the Tkinter UI and evaluation runner to the MCTS agent and shared domain engine, with a separate heuristic module." width="100%" />
 
 | Module | Responsibility |
 |---|---|
-| [`domain/`](src/montecarlo_2048/domain/) | Game rules, state and stochastic transitions |
-| [`ai/`](src/montecarlo_2048/ai/) | Open-loop MCTS and heuristic scoring |
-| [`ui/`](src/montecarlo_2048/ui/) | Interactive desktop application |
-| [`evaluation/`](src/montecarlo_2048/evaluation/) | Seeded experimental runner |
-| [`tests/`](tests/) | Game mechanics and search tests |
+| [domain/](src/montecarlo_2048/domain/) | Immutable board state, game rules and stochastic transitions |
+| [ai/](src/montecarlo_2048/ai/) | MCTS, UCT and heuristic evaluation |
+| [ui/](src/montecarlo_2048/ui/) | Manual and autonomous desktop play |
+| [evaluation/](src/montecarlo_2048/evaluation/) | Seeded experiments and CSV export |
+| [tests/](tests/) | Game mechanics and action legality |
 
 <details>
-<summary><b>Development and tests</b></summary>
+<summary><b>Development and correctness tests</b></summary>
 
 ```bash
 python -m pip install -e ".[dev]"
@@ -180,12 +223,15 @@ python -m pytest
 
 </details>
 
-## Further reading
+### Next experiments
 
-[Architecture notes](docs/architecture.md) · [Monte Carlo methodology](docs/monte_carlo_method.md) · [Evaluation protocol](docs/evaluation.md)
+- [ ] Compare simulation budgets using the same set of seeds.
+- [ ] Introduce random and greedy baselines.
+- [ ] Study the effect of rollout depth and heuristic weights.
+- [ ] Profile runtime and optimize repeated board computations.
 
 ## Contributors
 
 Wifek Chabir · Cyrine Fakhfakh · Soumaya Romdhani
 
-Released under the [MIT License](LICENSE).
+[Architecture notes](docs/architecture.md) · [Monte Carlo methodology](docs/monte_carlo_method.md) · [Evaluation protocol](docs/evaluation.md) · [MIT License](LICENSE)

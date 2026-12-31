@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 554" width="1120" height="554" role="img">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101e30"/><stop offset="1" stop-color="#081323"/></linearGradient><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#7691ad"/></marker></defs>
+<rect x="0" y="0" width="1120" height="554" rx="22" fill="url(#bg)" stroke="#294158" stroke-width="1"/>
+<text x="36" y="51" fill="#eef6ff" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700">Software architecture</text>
+<text x="36" y="83" fill="#9db1c8" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400">Shared game logic keeps the UI, search and evaluation independent.</text>
+<rect x="36" y="116" width="496" height="103" rx="12" fill="#101f32" stroke="#294158" stroke-width="1"/>
+<rect x="36" y="116" width="5" height="103" rx="2" fill="#63a8ff" stroke="none" stroke-width="1"/>
+<text x="57" y="151" fill="#eef6ff" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700">Desktop application</text>
+<text x="57" y="181" fill="#9db1c8" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400">Tkinter · manual, AI step, autoplay</text>
+<rect x="588" y="116" width="496" height="103" rx="12" fill="#101f32" stroke="#294158" stroke-width="1"/>
+<rect x="588" y="116" width="5" height="103" rx="2" fill="#bc9bff" stroke="none" stroke-width="1"/>
+<text x="609" y="151" fill="#eef6ff" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700">Evaluation runner</text>
+<text x="609" y="181" fill="#9db1c8" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400">Seeded games · elapsed time · CSV</text>
+<rect x="36" y="278" width="496" height="99" rx="12" fill="#101f32" stroke="#294158" stroke-width="1"/>
+<rect x="36" y="278" width="5" height="99" rx="2" fill="#45d9ed" stroke="none" stroke-width="1"/>
+<text x="57" y="313" fill="#eef6ff" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700">MCTS agent  /  ai/mcts.py</text>
+<text x="57" y="343" fill="#9db1c8" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400">UCT, action histories and rollout policy</text>
+<rect x="588" y="278" width="496" height="99" rx="12" fill="#101f32" stroke="#294158" stroke-width="1"/>
+<rect x="588" y="278" width="5" height="99" rx="2" fill="#55e6ab" stroke="none" stroke-width="1"/>
+<text x="609" y="313" fill="#eef6ff" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700">Heuristic  /  ai/heuristics.py</text>
+<text x="609" y="343" fill="#9db1c8" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400">Empty cells · smoothness · corner · tile</text>
+<rect x="230" y="438" width="660" height="85" rx="12" fill="#101f32" stroke="#294158" stroke-width="1"/>
+<rect x="230" y="438" width="5" height="85" rx="2" fill="#ffd476" stroke="none" stroke-width="1"/>
+<text x="251" y="473" fill="#eef6ff" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700">Domain &amp; stochastic engine</text>
+<text x="251" y="503" fill="#9db1c8" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400">Immutable state · legal moves · deterministic merge · random spawn</text>
+<path d="M284 219V274" stroke="#9db1c8" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M836 219V246H466V274" stroke="#9db1c8" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<line x1="532" y1="327" x2="584" y2="327" stroke="#294158" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M284 377V407H420V434" stroke="#9db1c8" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M836 377V407H705V434" stroke="#9db1c8" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M36 165H17V481H226" stroke="#9db1c8" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1084 165H1103V481H894" stroke="#9db1c8" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+</svg>
