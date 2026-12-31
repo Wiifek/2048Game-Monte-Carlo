@@ -91,9 +91,6 @@ The implemented search approximates useful decisions through a handcrafted surro
 
 Each search iteration evaluates one possible future. UCT balances empirical action quality with exploration of less-visited nodes.
 
-$$
-\operatorname{UCT}(i)=\frac{W_i}{N_i}+C\sqrt{\frac{\ln N_p}{N_i}}
-$$
 
 After the simulation budget is exhausted, the agent selects the root action with the greatest visit count, using mean value to break ties.
 
@@ -223,12 +220,7 @@ python -m pytest
 
 </details>
 
-### Next experiments
 
-- [ ] Compare simulation budgets using the same set of seeds.
-- [ ] Introduce random and greedy baselines.
-- [ ] Study the effect of rollout depth and heuristic weights.
-- [ ] Profile runtime and optimize repeated board computations.
 
 ## Contributors
 
